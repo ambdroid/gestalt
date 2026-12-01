@@ -20,7 +20,6 @@ import discord
 
 from defs import *
 import commands
-import auth
 import gesp
 
 
@@ -1174,7 +1173,10 @@ def main():
     instance = Gestalt(dbfile=sys.argv[1] if len(sys.argv) > 1 else DEFAULT_DB)
 
     try:
+        import auth
         instance.run(auth.token)
+    except ImportError:
+        print("auth.py not found. Please create one containing 'token = \"...\"'")
     except RuntimeError:
         print("Runtime error.")
 
